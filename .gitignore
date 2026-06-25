@@ -1,28 +1,27 @@
 # Dependencies
 node_modules/
 
-# React Native Windows build artifacts
-windows/x64/
-windows/packages/
-windows/*/x64/
-windows/*/obj/
-windows/*/Generated Files/
-windows/*/Bundle/
-windows/*/BundleBuilder/
-windows/*/Debug/
-windows/*/Release/
-*.binlog
-*.suo
-*.user
-*.sln.docstates
-*.userosscache
-*.sln.docstates
-
-# VS Code
-.vscode/
-
-# Metro
+# React Native
 .metro-health-check*
+dist/
+
+# Windows
+windows/x64/
+windows/ARM64/
+windows/Debug/
+windows/Release/
+*.sln.1
+
+# Build outputs
+build/
+*.jsbundle
+*.bundle
+*.binlog
+
+# IDE
+.vs/
+.vscode/
+.idea/
 
 # OS
 .DS_Store
@@ -32,9 +31,5 @@ Thumbs.db
 .env
 .env.local
 
-# Debug
-npm-debug.log*
-yarn-error.log*
-
-# Original Node.js project (keep only main.js)
-package-lock.json
+# Metro
+.metro-health-check*
