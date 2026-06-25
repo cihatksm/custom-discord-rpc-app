@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# React Native
+.metro-health-check*
+dist/
+
+# Windows
+windows/x64/
+windows/ARM64/
+windows/Debug/
+windows/Release/
+*.sln.1
+
+# Build outputs
+build/
+*.jsbundle
+*.bundle
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+
+# Metro
+.metro-health-check*
