@@ -90,13 +90,14 @@ The **Home** tab includes an **Application Updates** card that checks the latest
 - **Port Scanning:** Discord RPC ports (6463–6472) are scanned automatically
 - **Update Check:** Queries the GitHub Releases API in the background (`ureq`)
 - **Portable Build:** Statically linked C runtime (crt-static) for a single-file executable
-- **App Icon:** Virus-themed neon logo embedded in the executable and shown in the window/UI
+- **App Icon:** DRPC gradient wordmark embedded in the executable and shown in the window/UI
+- **Clipboard:** Copy/paste shortcuts (Ctrl+C, Ctrl+V, Ctrl+X) are enabled in all text fields
 
 ---
 
-## 🦠 Logo
+## 🅳 Logo
 
-The virus-style neon gamepad logo is generated procedurally by `tools/generate_logo.py`
+The DRPC wordmark logo is generated procedurally by `tools/generate_logo.py`
 using Pillow. It produces:
 
 - `assets/logo.png` — 1024×1024 master logo
