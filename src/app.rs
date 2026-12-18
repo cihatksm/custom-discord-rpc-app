@@ -2,6 +2,7 @@ use crate::config::{
     AppConfig, ButtonConfig, ConfigStorage, MAX_BUTTONS, MAX_BUTTON_LABEL_CHARS,
 };
 use crate::rpc::{RpcHandle, RpcStatus};
+use crate::update::{UpdateChecker, UpdateStatus, CURRENT_VERSION};
 use eframe::egui::{
     self, Align, Align2, Color32, FontId, Frame, Layout, RichText, ScrollArea, Stroke, TextEdit,
     Vec2,
@@ -40,6 +41,7 @@ pub struct RpcApp {
     /// Draft settings edited in the Settings tab.
     draft: AppConfig,
     rpc: RpcHandle,
+    updates: UpdateChecker,
     tab: Tab,
     dialog: Option<Dialog>,
 }
@@ -53,6 +55,7 @@ impl RpcApp {
             config,
             draft,
             rpc: RpcHandle::spawn(),
+            updates: UpdateChecker::new(),
             tab: Tab::Home,
             dialog: None,
         }
@@ -104,10 +107,113 @@ impl RpcApp {
                 ui.add_space(14.0);
 
                 self.status_card(ui, status);
+                self.update_card(ui);
                 self.activity_preview(ui);
                 self.info_box(ui);
                 ui.add_space(20.0);
             });
+    }
+
+    fn update_card(&mut self, ui: &mut egui::Ui) {
+        let update_status = self.updates.status();
+        let checking = update_status == UpdateStatus::Checking;
+
+        Frame::new()
+            .fill(PANEL)
+            .stroke(Stroke::new(1.0, BORDER))
+            .corner_radius(16.0)
+            .inner_margin(18.0)
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    ui.label(
+                        RichText::new("Application Updates")
+                            .size(16.0)
+                            .strong()
+                            .color(TEXT),
+                    );
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        ui.label(
+                            RichText::new(format!("Current: v{CURRENT_VERSION}"))
+                                .size(11.0)
+                                .color(DIM),
+                        );
+                    });
+                });
+                ui.add_space(4.0);
+
+                match &update_status {
+                    UpdateStatus::Idle => {
+                        ui.label(
+                            RichText::new("Check GitHub Releases for the latest version.")
+                                .size(13.0)
+                                .color(MUTED),
+                        );
+                    }
+                    UpdateStatus::Checking => {
+                        ui.label(
+                            RichText::new("Checking GitHub Releases...")
+                                .size(13.0)
+                                .color(MUTED),
+                        );
+                    }
+                    UpdateStatus::UpToDate { latest } => {
+                        ui.label(
+                            RichText::new(format!(
+                                "You are up to date (latest release: {latest})."
+                            ))
+                            .size(13.0)
+                            .color(GREEN),
+                        );
+                    }
+                    UpdateStatus::Available { latest, url } => {
+                        ui.label(
+                            RichText::new(format!(
+                                "Update available: {latest} (current: v{CURRENT_VERSION})."
+                            ))
+                            .size(13.0)
+                            .strong()
+                            .color(YELLOW),
+                        );
+                        ui.add_space(6.0);
+                        let open_button = egui::Button::new(
+                            RichText::new("Open Releases Page")
+                                .strong()
+                                .color(Color32::WHITE),
+                        )
+                        .fill(ACCENT)
+                        .min_size(Vec2::new(ui.available_width(), 38.0))
+                        .corner_radius(10.0);
+                        if ui.add(open_button).clicked() {
+                            let _ = webbrowser::open(url);
+                        }
+                    }
+                    UpdateStatus::Error(error) => {
+                        ui.label(RichText::new(error).size(13.0).color(RED_SOFT));
+                    }
+                }
+
+                ui.add_space(10.0);
+                let button_text = if checking {
+                    "Checking..."
+                } else {
+                    "Check for Updates"
+                };
+                let check_button = egui::Button::new(
+                    RichText::new(button_text)
+                        .size(14.0)
+                        .strong()
+                        .color(TEXT),
+                )
+                .fill(INPUT)
+                .stroke(Stroke::new(1.0, ACCENT))
+                .min_size(Vec2::new(ui.available_width(), 38.0))
+                .corner_radius(10.0);
+                if ui.add_enabled(!checking, check_button).clicked() {
+                    self.updates.check();
+                }
+            });
+        ui.add_space(14.0);
     }
 
     fn status_card(&mut self, ui: &mut egui::Ui, status: &RpcStatus) {

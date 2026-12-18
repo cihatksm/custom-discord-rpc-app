@@ -67,6 +67,16 @@ You can change all of the following fields from the Settings tab:
 
 ---
 
+## 🔄 Update Checking
+
+The **Home** tab includes an **Application Updates** card that checks the latest GitHub Release and compares it with the running version.
+
+- Shows whether you are up to date or a newer version is available
+- Provides an **Open Releases Page** button when an update is found
+- Runs the check in the background without freezing the interface
+
+---
+
 ## 🛠 Technical Details
 
 - **Language:** Rust (edition 2021)
@@ -74,6 +84,7 @@ You can change all of the following fields from the Settings tab:
 - **Discord RPC:** Direct WebSocket RPC protocol via `tokio-tungstenite`, without an external RPC library
 - **Storage:** Settings are stored as JSON in `%APPDATA%\custom-discord-rpc\config.json`
 - **Port Scanning:** Discord RPC ports (6463–6472) are scanned automatically
+- **Update Check:** Queries the GitHub Releases API in the background (`ureq`)
 - **Portable Build:** Statically linked C runtime (crt-static) for a single-file executable
 
 ---
@@ -90,5 +101,6 @@ You can change all of the following fields from the Settings tab:
     ├── main.rs                # Entry point (window setup)
     ├── app.rs                 # egui interface (Home / Settings)
     ├── config.rs              # Settings types, defaults, JSON storage
-    └── rpc.rs                 # Discord RPC WebSocket service (background thread)
+    ├── rpc.rs                 # Discord RPC WebSocket service (background thread)
+    └── update.rs              # GitHub Releases update checker
 ```

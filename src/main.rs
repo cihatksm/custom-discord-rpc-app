@@ -3,6 +3,7 @@
 mod app;
 mod config;
 mod rpc;
+mod update;
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
