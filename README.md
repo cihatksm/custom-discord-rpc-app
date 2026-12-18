@@ -1,99 +1,94 @@
-# Custom Discord RPC — React Native Windows Uygulaması
+# Custom Discord RPC — Rust Desktop Application
 
-Discord Rich Presence'ı kolayca yönetmek için masaüstü uygulaması.  
-**Tüm Discord RPC ayarları kullanıcı tarafından kişiselleştirilebilir.**
+Native Rust desktop application for easily managing Discord Rich Presence.
+**All Discord RPC settings are fully customizable by the user.**
 
 ---
 
-## 🚀 Kurulum
+## 🚀 Installation
 
-### Ön Gereksinimler
-- **Node.js** 18+
-- **Visual Studio 2022** (şu workload'larla):
-  - .NET Desktop Development
-  - Desktop development with C++
-  - Universal Windows Platform development
-- **Windows 10 SDK** (10.0.19041.0 veya üzeri)
-- **Discord** masaüstü uygulaması (açık olmalı)
+### Requirements
+- **Rust** (stable toolchain — installable via `rustup`)
+- **Discord** desktop application (must be running)
 
-### Adımlar
+> On Windows, Visual Studio C++ Build Tools may be required for building from source.
+
+### Run from source
 
 ```bash
-# 1. app klasörüne girin
-cd app
+# Run in development mode
+cargo run
 
-# 2. Bağımlılıkları yükleyin
-npm install
+# Build optimized release
+cargo build --release --target x86_64-pc-windows-msvc
 
-# 3. Windows native projesini oluşturun
-npx react-native-windows-init --overwrite
-
-# 4. Uygulamayı başlatın
-npx react-native run-windows
+# Run the release build
+cargo run --release --target x86_64-pc-windows-msvc
 ```
 
-> **Not:** `react-native-windows-init` komutu Visual Studio `.sln` ve `.vcxproj` dosyalarını oluşturur. Bu olmadan Windows'da çalışmaz.
+### Portable Windows executable
 
----
+The application is distributed as a single portable `.exe` with no installer required.
+Download the latest `custom-discord-rpc.exe` from the **Releases** page and run it directly.
 
-## ⚙️ Özelleştirilebilir Alanlar
-
-Ayarlar sekmesinden aşağıdaki tüm alanları değiştirebilirsiniz:
-
-| Alan | Açıklama |
-|------|----------|
-| **Client ID** | Discord Developer Portal'dan aldığınız uygulama ID'si |
-| **Oyun Adı** | Discord profilinizde gösterilecek isim |
-| **Büyük Resim Key** | Developer Portal → Rich Presence → Art Assets altındaki resim adı |
-| **Ana Açıklama** | Büyük resmin altındaki ilk metin satırı |
-| **URL** | Detay satırına tıklanınca gidilecek link |
-| **Durum** | İkinci açıklama satırı |
-| **Durum URL** | Durum satırına tıklanınca gidilecek link |
-| **Başlangıç Tarihi** | "X zamandır oynuyor" sayacının başlangıcı |
-| **Butonlar** | En fazla 2 adet tıklanabilir buton (label + URL) |
-
----
-
-## 🔌 Nasıl Çalışır?
-
-1. Discord'u açın ve **Ayarlar → Oyun Etkinliği** sayfasında "Oyun etkinliğini göster"in **açık** olduğundan emin olun
-2. Uygulamayı başlatın
-3. **Ayarlar** sekmesinden bilgilerinizi kişiselleştirin ve **Kaydet**'e basın
-4. **Ana Sayfa** sekmesinden **Discord'a Bağlan**'a tıklayın
-5. Discord profilinizde Rich Presence görünecektir!
-
----
-
-## 🛠 Teknik Detaylar
-
-- **Framework:** React Native 0.73 + react-native-windows
-- **Discord RPC:** Node.js bağımlılığı olmadan, yerleşik WebSocket ile doğrudan RPC protokolü
-- **Veri Saklama:** AsyncStorage ile tüm ayarlar kalıcı olarak kaydedilir
-- **Port Tarama:** Discord'un RPC portu (6463–6472) otomatik taranır
-
----
-
-## 📁 Proje Yapısı
+The compiled binary is also available at:
 
 ```
-app/
-├── App.tsx                    # Ana uygulama (navigasyon)
-├── index.js                   # Giriş noktası
-├── package.json               # Bağımlılıklar
-├── src/
-│   ├── config/
-│   │   └── defaults.ts        # Varsayılan ayarlar
-│   ├── types/
-│   │   └── config.ts          # TypeScript tip tanımları
-│   ├── services/
-│   │   ├── ConfigStorage.ts   # AsyncStorage ile ayar saklama
-│   │   └── DiscordRPC.ts      # Discord RPC WebSocket servisi
-│   ├── components/
-│   │   ├── StatusCard.tsx      # Bağlantı durum kartı
-│   │   ├── ActivityForm.tsx    # Aktivite düzenleme formu
-│   │   └── ButtonEditor.tsx   # Buton ekleme/düzenleme
-│   └── screens/
-│       ├── HomeScreen.tsx      # Ana ekran (bağlan/kes)
-│       └── SettingsScreen.tsx  # Ayarlar ekranı
-└── windows/                   # npx react-native-windows-init ile oluşur
+target/x86_64-pc-windows-msvc/release/custom-discord-rpc.exe
+```
+
+---
+
+## ⚙️ Customizable Fields
+
+You can change all of the following fields from the Settings tab:
+
+| Field | Description |
+|-------|-------------|
+| **Client ID** | Application ID from the Discord Developer Portal |
+| **Game Name** | Name shown on your Discord profile |
+| **Large Image Key** | Image asset key under Developer Portal → Rich Presence → Art Assets |
+| **Details** | First text line under the large image |
+| **URL** | Link opened when the details line is clicked |
+| **State** | Second description line |
+| **State URL** | Link opened when the state line is clicked |
+| **Start Date** | Start of the "Playing for X" counter |
+| **Buttons** | Up to 2 clickable buttons (label + URL) |
+
+---
+
+## 🔌 How It Works
+
+1. Open Discord and make sure **Show current activity** is enabled under **Settings → Game Activity**
+2. Launch the application
+3. Customize your fields in the **Settings** tab and click **Save Settings**
+4. Click **Connect to Discord** on the **Home** tab
+5. Rich Presence will appear on your Discord profile!
+
+---
+
+## 🛠 Technical Details
+
+- **Language:** Rust (edition 2021)
+- **UI:** eframe / egui
+- **Discord RPC:** Direct WebSocket RPC protocol via `tokio-tungstenite`, without an external RPC library
+- **Storage:** Settings are stored as JSON in `%APPDATA%\custom-discord-rpc\config.json`
+- **Port Scanning:** Discord RPC ports (6463–6472) are scanned automatically
+- **Portable Build:** Statically linked C runtime (crt-static) for a single-file executable
+
+---
+
+## 📁 Project Structure
+
+```
+.
+├── Cargo.toml                 # Dependencies and project settings
+├── README.md
+├── .cargo/
+│   └── config.toml            # Static CRT target configuration
+└── src/
+    ├── main.rs                # Entry point (window setup)
+    ├── app.rs                 # egui interface (Home / Settings)
+    ├── config.rs              # Settings types, defaults, JSON storage
+    └── rpc.rs                 # Discord RPC WebSocket service (background thread)
 ```
