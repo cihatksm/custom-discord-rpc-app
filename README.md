@@ -1,4 +1,4 @@
-# DMNKND RPC — React Native Windows Uygulaması
+# Custom Discord RPC — React Native Windows Uygulaması
 
 Discord Rich Presence'ı kolayca yönetmek için masaüstü uygulaması.  
 **Tüm Discord RPC ayarları kullanıcı tarafından kişiselleştirilebilir.**
