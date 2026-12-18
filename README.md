@@ -91,6 +91,7 @@ The **Home** tab includes an **Application Updates** card that checks the latest
 - **Portable Build:** Statically linked C runtime (crt-static) for a single-file executable
 - **App Icon:** DRPC gradient wordmark embedded in the executable and shown in the window/UI
 - **Clipboard:** Copy/paste shortcuts (Ctrl+C, Ctrl+V, Ctrl+X) are enabled in all text fields
+- **Single Instance:** A Windows named mutex prevents multiple copies from running and shows a warning if the app is already open
 
 ---
 
@@ -127,9 +128,10 @@ python tools/generate_logo.py
 ├── tools/
 │   └── generate_logo.py       # Procedural logo generator
 └── src/
-    ├── main.rs                # Entry point (window setup)
+    ├── main.rs                # Entry point (single-instance guard, window setup)
     ├── app.rs                 # egui interface (Home / Settings)
     ├── config.rs              # Settings types, defaults, JSON storage
     ├── rpc.rs                 # Discord IPC service over Windows named pipes
+    ├── single_instance.rs     # Windows mutex guard and duplicate-instance warning
     └── update.rs              # GitHub Releases update checker
 ```

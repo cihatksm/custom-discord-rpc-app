@@ -3,6 +3,7 @@
 mod app;
 mod config;
 mod rpc;
+mod single_instance;
 mod update;
 
 fn load_icon() -> Option<eframe::egui::IconData> {
@@ -18,6 +19,10 @@ fn load_icon() -> Option<eframe::egui::IconData> {
 }
 
 fn main() -> eframe::Result<()> {
+    if !single_instance::ensure_single_instance() {
+        return Ok(());
+    }
+
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Custom Discord RPC")
         .with_inner_size([620.0, 860.0])
