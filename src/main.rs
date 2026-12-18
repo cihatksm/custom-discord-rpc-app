@@ -20,8 +20,8 @@ fn load_icon() -> Option<eframe::egui::IconData> {
 fn main() -> eframe::Result<()> {
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_title("Custom Discord RPC")
-        .with_inner_size([560.0, 820.0])
-        .with_min_inner_size([440.0, 600.0]);
+        .with_inner_size([620.0, 860.0])
+        .with_min_inner_size([480.0, 640.0]);
 
     if let Some(icon) = load_icon() {
         viewport = viewport.with_icon(icon);

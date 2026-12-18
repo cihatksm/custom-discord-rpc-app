@@ -3,18 +3,14 @@ use std::fs;
 use std::io::ErrorKind;
 use std::path::PathBuf;
 
-/// Discord RPC WebSocket port range.
-pub const PORT_RANGE_START: u16 = 6463;
-pub const PORT_RANGE_END: u16 = 6472;
-
 /// Maximum number of buttons allowed by Discord.
 pub const MAX_BUTTONS: usize = 2;
 
 /// Maximum button label length allowed by Discord.
 pub const MAX_BUTTON_LABEL_CHARS: usize = 31;
 
-/// Maximum wait time for each connection attempt, in seconds.
-pub const PORT_TIMEOUT_SECS: u64 = 3;
+/// Maximum wait time for the Discord IPC handshake, in seconds.
+pub const IPC_TIMEOUT_SECS: u64 = 3;
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase", default)]

@@ -84,10 +84,9 @@ The **Home** tab includes an **Application Updates** card that checks the latest
 ## 🛠 Technical Details
 
 - **Language:** Rust (edition 2021)
-- **UI:** eframe / egui
-- **Discord RPC:** Direct WebSocket RPC protocol via `tokio-tungstenite`, without an external RPC library
+- **UI:** eframe / egui with a minimalist dark theme and non-blocking toast notifications
+- **Discord RPC:** Direct Discord IPC protocol over local Windows named pipes (`discord-ipc-0` to `discord-ipc-9`), without an external RPC library
 - **Storage:** Settings are stored as JSON in `%APPDATA%\custom-discord-rpc\config.json`
-- **Port Scanning:** Discord RPC ports (6463–6472) are scanned automatically
 - **Update Check:** Queries the GitHub Releases API in the background (`ureq`)
 - **Portable Build:** Statically linked C runtime (crt-static) for a single-file executable
 - **App Icon:** DRPC gradient wordmark embedded in the executable and shown in the window/UI
@@ -131,6 +130,6 @@ python tools/generate_logo.py
     ├── main.rs                # Entry point (window setup)
     ├── app.rs                 # egui interface (Home / Settings)
     ├── config.rs              # Settings types, defaults, JSON storage
-    ├── rpc.rs                 # Discord RPC WebSocket service (background thread)
+    ├── rpc.rs                 # Discord IPC service over Windows named pipes
     └── update.rs              # GitHub Releases update checker
 ```
