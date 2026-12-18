@@ -1,5 +1,9 @@
 # Custom Discord RPC — Rust Desktop Application
 
+<p align="center">
+  <img src="assets/logo.png" alt="Custom Discord RPC logo" width="220">
+</p>
+
 Native Rust desktop application for easily managing Discord Rich Presence.
 **All Discord RPC settings are fully customizable by the user.**
 
@@ -86,6 +90,24 @@ The **Home** tab includes an **Application Updates** card that checks the latest
 - **Port Scanning:** Discord RPC ports (6463–6472) are scanned automatically
 - **Update Check:** Queries the GitHub Releases API in the background (`ureq`)
 - **Portable Build:** Statically linked C runtime (crt-static) for a single-file executable
+- **App Icon:** Virus-themed neon logo embedded in the executable and shown in the window/UI
+
+---
+
+## 🦠 Logo
+
+The virus-style neon gamepad logo is generated procedurally by `tools/generate_logo.py`
+using Pillow. It produces:
+
+- `assets/logo.png` — 1024×1024 master logo
+- `assets/icon.png` — 256×256 window icon
+- `assets/icon.ico` — multi-resolution Windows executable icon
+
+To regenerate the assets:
+
+```bash
+python tools/generate_logo.py
+```
 
 ---
 
@@ -94,9 +116,16 @@ The **Home** tab includes an **Application Updates** card that checks the latest
 ```
 .
 ├── Cargo.toml                 # Dependencies and project settings
+├── build.rs                   # Embeds Windows icon and version metadata
 ├── README.md
 ├── .cargo/
 │   └── config.toml            # Static CRT target configuration
+├── assets/
+│   ├── logo.png               # Master logo
+│   ├── icon.png               # Window icon
+│   └── icon.ico               # Windows executable icon
+├── tools/
+│   └── generate_logo.py       # Procedural logo generator
 └── src/
     ├── main.rs                # Entry point (window setup)
     ├── app.rs                 # egui interface (Home / Settings)

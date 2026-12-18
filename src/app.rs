@@ -42,6 +42,7 @@ pub struct RpcApp {
     draft: AppConfig,
     rpc: RpcHandle,
     updates: UpdateChecker,
+    logo: Option<egui::TextureHandle>,
     tab: Tab,
     dialog: Option<Dialog>,
 }
@@ -56,6 +57,7 @@ impl RpcApp {
             draft,
             rpc: RpcHandle::spawn(),
             updates: UpdateChecker::new(),
+            logo: load_logo_texture(&cc.egui_ctx),
             tab: Tab::Home,
             dialog: None,
         }
@@ -64,6 +66,11 @@ impl RpcApp {
     fn top_bar(&mut self, ui: &mut egui::Ui) {
         ui.add_space(6.0);
         ui.horizontal(|ui| {
+            if let Some(logo) = &self.logo {
+                ui.add(
+                    egui::Image::new((logo.id(), Vec2::splat(28.0))).corner_radius(7.0),
+                );
+            }
             ui.label(RichText::new("Discord RPC").size(20.0).strong().color(TEXT));
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 if ui
@@ -92,6 +99,12 @@ impl RpcApp {
             .show(ui, |ui| {
                 ui.add_space(6.0);
                 ui.vertical_centered(|ui| {
+                    if let Some(logo) = &self.logo {
+                        ui.add(
+                            egui::Image::new((logo.id(), Vec2::splat(76.0))).corner_radius(18.0),
+                        );
+                        ui.add_space(6.0);
+                    }
                     ui.label(
                         RichText::new("Discord RPC Manager")
                             .size(24.0)
@@ -829,6 +842,15 @@ impl eframe::App for RpcApp {
         };
         ctx.request_repaint_after(Duration::from_millis(repaint_ms));
     }
+}
+
+fn load_logo_texture(ctx: &egui::Context) -> Option<egui::TextureHandle> {
+    let image = image::load_from_memory(include_bytes!("../assets/icon.png"))
+        .ok()?
+        .to_rgba8();
+    let size = [image.width() as usize, image.height() as usize];
+    let color_image = egui::ColorImage::from_rgba_unmultiplied(size, image.as_raw());
+    Some(ctx.load_texture("app-logo", color_image, egui::TextureOptions::LINEAR))
 }
 
 fn configure_style(ctx: &egui::Context) {

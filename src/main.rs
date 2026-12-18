@@ -5,12 +5,30 @@ mod config;
 mod rpc;
 mod update;
 
+fn load_icon() -> Option<eframe::egui::IconData> {
+    let image = image::load_from_memory(include_bytes!("../assets/icon.png"))
+        .ok()?
+        .to_rgba8();
+    let (width, height) = image.dimensions();
+    Some(eframe::egui::IconData {
+        rgba: image.into_raw(),
+        width,
+        height,
+    })
+}
+
 fn main() -> eframe::Result<()> {
+    let mut viewport = eframe::egui::ViewportBuilder::default()
+        .with_title("Custom Discord RPC")
+        .with_inner_size([560.0, 820.0])
+        .with_min_inner_size([440.0, 600.0]);
+
+    if let Some(icon) = load_icon() {
+        viewport = viewport.with_icon(icon);
+    }
+
     let options = eframe::NativeOptions {
-        viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("Custom Discord RPC")
-            .with_inner_size([560.0, 820.0])
-            .with_min_inner_size([440.0, 600.0]),
+        viewport,
         ..Default::default()
     };
 
